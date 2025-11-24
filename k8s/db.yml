@@ -1,0 +1,23 @@
+apiversion: apps/v1
+kind: Deployment 
+metadata: 
+    name: postgres-db-deploy
+    namespace: nodejs-ns
+    labels:
+      db: postgres-db 
+spec: 
+   replicas: 3
+   selector: 
+      matchLabels:
+          db: postgres-db
+   template:
+      metadata:
+        labels:
+          db: postgres-db 
+      spec:
+        containers:
+          - name: postgres-db 
+            image: postgres 
+            ports: 
+              - containerPort: 5432  
+                       
